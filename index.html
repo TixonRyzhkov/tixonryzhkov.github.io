@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TINBO – Mobile Apps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F0E8;
+      --surface: #FDFAF4;
+      --brown: #3B2A1A;
+      --yellow: #E8B84B;
+      --gray: #9E9087;
+      --border: #E2D9CC;
+      --radius: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--brown);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    .logo-name {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #5C4A38;
+      font-size: 18px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    .apps {
+      margin-bottom: 56px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .app-card:hover {
+      border-color: var(--yellow);
+      box-shadow: 0 4px 16px rgba(59,42,26,0.08);
+    }
+
+    .app-card-icon {
+      flex-shrink: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-card-icon img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+    }
+
+    .app-card-icon .emoji {
+      font-size: 36px;
+    }
+
+    .app-card-body { flex: 1; }
+
+    .app-card-body h2 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .app-card-body p {
+      color: #5C4A38;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .app-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--gray);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .tag.live {
+      background: #F0FAF0;
+      border-color: #A8D5A2;
+      color: #2E7D32;
+    }
+
+    .btn-small {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brown);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-small:hover { opacity: 0.85; }
+
+    .coming-soon-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 16px;
+      opacity: 0.6;
+    }
+
+    .highlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 56px;
+    }
+
+    .highlight-box p { color: #5C4A38; }
+
+    footer {
+      margin-top: 80px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    footer a { color: var(--gray); margin: 0 12px; }
+    footer a:hover { color: var(--brown); }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      .hero { padding: 48px 0 36px; }
+      .app-card { flex-direction: column; gap: 16px; }
+      .app-card-icon { width: 56px; height: 56px; }
+      .app-card-icon img { width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="logo-name">TINBO</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <span class="badge">Independent developer</span>
+      <h1>Simple apps for<br>real everyday life</h1>
+      <p>Small, focused tools built with care — for farmers, homesteaders, and people who just want things to work.</p>
+    </div>
+
+    <div class="apps">
+      <p class="section-title">Apps</p>
+
+      <a class="app-card" href="https://tixonryzhkov.github.io/yolkflock-legal/">
+        <div class="app-card-icon">
+          <img src="https://tixonryzhkov.github.io/yolkflock-legal/favicon.png" alt="YolkFlock">
+        </div>
+        <div class="app-card-body">
+          <h2>YolkFlock</h2>
+          <p>Track your flock, log egg production, manage daily chores and income — all in one cozy app for backyard farmers.</p>
+          <div class="app-card-footer">
+            <span class="tag live">● Live on Google Play</span>
+            <a class="btn-small" href="https://play.google.com/store/apps/details?id=com.tinbo.yolkflock" onclick="event.stopPropagation()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.07-.18l11.07-6.4-2.97-2.96-10.17 9.54zm-1.18-21.5v19.48l10.28-9.74L2 2.26zM20.49 10.5l-2.78-1.61-3.17 3 3.17 3.02 2.81-1.62a1.8 1.8 0 0 0 0-2.79zm-17.31-8.24 10.17 9.54 2.97-2.97L5.25.47a2 2 0 0 0-2.07-.21z"/></svg>
+              Google Play
+            </a>
+          </div>
+        </div>
+      </a>
+
+      <div class="coming-soon-card">
+        <div class="app-card-icon">
+          <span class="emoji">🔜</span>
+        </div>
+        <div class="app-card-body">
+          <h2 style="font-family:'Lora',serif;font-size:20px;font-weight:600;margin-bottom:6px;">More apps coming</h2>
+          <p style="color:#5C4A38;font-size:15px;margin:0;">New projects are in the works. Stay tuned.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p>All apps are built independently, with a focus on simplicity and usefulness. No bloat, no subscriptions where they're not needed — just tools that do what they say.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 TINBO. All rights reserved.</p>
+      <p style="margin-top: 12px;">
+        <a href="mailto:yolkflock@gmail.com">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
